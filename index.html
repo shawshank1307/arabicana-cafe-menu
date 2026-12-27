@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arabicana Cafe — Signature Demo Menu | Mansarovar, Jaipur</title>
+  <meta name="description"
+    content="Arabicana Cafe Mansarovar digital QR menu demo — curated specialty coffees, signature stone-baked flatbreads, steaks, oriental dimsums, and soothing cafe ambience." />
+  <meta name="theme-color" content="#F6EEC7" />
+  <link rel="icon" type="image/png" href="assets/arabicana-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="intro-locked">
+  <!-- Light Ambient Canvas (Champagne Ivory + Latte, Brass, Terracotta, Blossom Rose & Sage Orbs) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="orb orb-latte"></span>
+    <span class="orb orb-gold"></span>
+    <span class="orb orb-terracotta"></span>
+    <span class="orb orb-blossom"></span>
+    <span class="orb orb-sage"></span>
+    <span class="film-grain"></span>
+  </div>
+
+  <!-- Gentle Falling Pink Blossom Leaves Canvas (GPU-accelerated, pointer-events: none) -->
+  <canvas id="blossom-canvas" class="blossom-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       OPENING INTRO CURTAIN — BLOSSOM TREE CANOPY & ARABICANA CALLIGRAPHY
+       ===================================================================== -->
+  <section id="intro-curtain" class="intro-curtain" role="dialog" aria-modal="true"
+    aria-label="Welcome to Arabicana Cafe">
+    <!-- Left Bulky Sakura Blossom Canopy -->
+    <svg class="blossom-bough blossom-bough-left" viewBox="0 0 520 460" aria-hidden="true">
+      <!-- Voluminous Soft Shaded Pink Foliage Cloud Mass Behind Branches -->
+      <g class="canopy-mass">
+        <circle cx="48" cy="48" r="78" class="cloud-deep" />
+        <circle cx="132" cy="40" r="68" class="cloud-mid" />
+        <circle cx="218" cy="46" r="56" class="cloud-deep" />
+        <circle cx="292" cy="58" r="46" class="cloud-light" />
+        <circle cx="44" cy="134" r="70" class="cloud-mid" />
+        <circle cx="122" cy="126" r="74" class="cloud-light" />
+        <circle cx="204" cy="144" r="64" class="cloud-mid" />
+        <circle cx="278" cy="166" r="58" class="cloud-deep" />
+        <circle cx="348" cy="192" r="48" class="cloud-mid" />
+        <circle cx="406" cy="212" r="38" class="cloud-light" />
+        <circle cx="84" cy="212" r="58" class="cloud-light" />
+        <circle cx="174" cy="230" r="56" class="cloud-mid" />
+        <circle cx="242" cy="252" r="44" class="cloud-light" />
+        <circle cx="124" cy="284" r="40" class="cloud-mid" />
+      </g>
+
+      <!-- Structural Espresso Branches -->
+      <path class="branch-path" d="M-20 12C76 38 164 86 254 162C302 204 358 228 418 232" />
+      <path class="branch-twig" d="M96 56C148 24 212 20 278 36" />
+      <path class="branch-twig" d="M168 102C200 158 198 214 236 270" />
+      <path class="branch-twig" d="M52 90C82 146 78 202 114 260" />
+      <path class="branch-twig" d="M274 180C316 148 364 146 408 162" />
+
+      <!-- Bulky Overlapping Pink Leaves Across Entire Canopy -->
+      <path class="tree-leaf" d="M14 28C32 6 62 10 64 32C44 42 26 40 14 28Z" />
+      <path class="tree-leaf-soft" d="M62 24C84 4 114 10 114 34C92 42 74 38 62 24Z" />
+      <path class="tree-leaf" d="M118 32C140 12 170 18 170 42C148 50 130 46 118 32Z" />
+      <path class="tree-leaf-soft" d="M174 26C196 10 226 16 226 38C204 46 186 40 174 26Z" />
+      <path class="tree-leaf" d="M238 42C258 28 286 36 284 58C264 62 246 56 238 42Z" />
+      <path class="tree-leaf-soft" d="M286 58C306 46 332 54 330 74C310 78 294 70 286 58Z" />
+      <path class="tree-leaf" d="M18 96C-4 108 0 138 22 142C34 124 32 108 18 96Z" />
+      <path class="tree-leaf-soft" d="M62 96C40 108 42 138 64 142C76 124 76 108 62 96Z" />
+      <path class="tree-leaf" d="M112 96C90 106 90 136 112 142C126 126 126 108 112 96Z" />
+      <path class="tree-leaf-soft" d="M168 114C148 124 148 152 170 158C184 142 182 126 168 114Z" />
+      <path class="tree-leaf" d="M214 148C236 138 260 150 256 172C236 174 220 164 214 148Z" />
+      <path class="tree-leaf-soft" d="M268 152C290 138 318 148 316 170C294 176 276 168 268 152Z" />
+      <path class="tree-leaf" d="M324 170C346 154 374 164 372 186C350 192 332 184 324 170Z" />
+      <path class="tree-leaf-soft" d="M372 192C392 176 418 184 418 206C396 212 380 204 372 192Z" />
+      <path class="tree-leaf" d="M62 174C40 186 42 216 64 220C78 202 76 186 62 174Z" />
+      <path class="tree-leaf-soft" d="M112 198C90 212 94 240 116 244C130 226 128 210 112 198Z" />
+      <path class="tree-leaf" d="M178 216C156 228 160 256 182 260C194 242 192 228 178 216Z" />
+      <path class="tree-leaf-soft" d="M226 230C248 220 272 234 268 256C246 258 232 246 226 230Z" />
+      <path class="tree-leaf" d="M106 256C88 268 92 296 112 298C124 282 120 268 106 256Z" />
+
+      <!-- Rich Multi-Scale Flower Clusters -->
+      <g class="flower-cluster fc-1" transform="translate(52 54) scale(1.25)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-2" transform="translate(132 42) scale(1.12)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-3" transform="translate(212 38) scale(1.0)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-4" transform="translate(284 48) scale(0.9)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-1" transform="translate(96 112) scale(1.22)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-2" transform="translate(174 114) scale(1.16)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-3" transform="translate(248 148) scale(1.15)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-4" transform="translate(324 182) scale(1.04)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-5" transform="translate(402 184) scale(0.88)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-2" transform="translate(422 230) scale(0.82)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-3" transform="translate(52 172) scale(1.08)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-4" transform="translate(128 214) scale(1.1)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-5" transform="translate(222 246) scale(1.02)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+
+      <!-- Pink Leaves & Petals Cascading Downward -->
+      <path class="falling-sprig fs-1 petal" d="M84 282C96 290 96 306 84 314C72 306 72 290 84 282Z" />
+      <path class="falling-sprig fs-2 tree-leaf" d="M168 302C180 310 178 328 166 336C154 328 156 310 168 302Z" />
+      <path class="falling-sprig fs-3 petal-light" d="M266 292C278 300 278 318 266 326C254 318 254 300 266 292Z" />
+      <path class="falling-sprig fs-4 tree-leaf-soft" d="M348 272C362 278 366 294 356 304C344 298 340 282 348 272Z" />
+      <path class="falling-sprig fs-2 petal" d="M126 350C136 358 136 374 126 382C116 374 116 358 126 350Z" />
+      <path class="falling-sprig fs-4 tree-leaf" d="M222 362C234 370 232 386 222 394C212 386 212 370 222 362Z" />
+    </svg>
+
+    <!-- Right Bulky Sakura Blossom Canopy -->
+    <svg class="blossom-bough blossom-bough-right" viewBox="0 0 520 460" aria-hidden="true">
+      <g class="canopy-mass">
+        <circle cx="468" cy="404" r="82" class="cloud-deep" />
+        <circle cx="384" cy="412" r="72" class="cloud-mid" />
+        <circle cx="294" cy="398" r="64" class="cloud-light" />
+        <circle cx="458" cy="314" r="74" class="cloud-mid" />
+        <circle cx="378" cy="318" r="76" class="cloud-light" />
+        <circle cx="290" cy="296" r="68" class="cloud-mid" />
+        <circle cx="212" cy="252" r="64" class="cloud-deep" />
+        <circle cx="144" cy="212" r="54" class="cloud-mid" />
+        <circle cx="94" cy="176" r="42" class="cloud-light" />
+        <circle cx="364" cy="214" r="62" class="cloud-light" />
+        <circle cx="342" cy="136" r="52" class="cloud-mid" />
+        <circle cx="242" cy="178" r="54" class="cloud-light" />
+      </g>
+
+      <path class="branch-path" d="M538 418C434 374 340 310 250 218C202 168 144 138 82 124" />
+      <path class="branch-twig" d="M388 338C330 374 266 378 210 356" />
+      <path class="branch-twig" d="M300 260C312 198 342 152 382 112" />
+      <path class="branch-twig" d="M196 172C170 212 148 242 112 266" />
+
+      <path class="tree-leaf" d="M366 106C386 88 412 96 414 118C394 126 376 120 366 106Z" />
+      <path class="tree-leaf-soft" d="M322 142C342 124 368 130 370 152C350 160 332 154 322 142Z" />
+      <path class="tree-leaf" d="M294 202C272 210 266 236 284 248C298 236 304 218 294 202Z" />
+      <path class="tree-leaf-soft" d="M342 252C362 238 388 246 388 268C368 276 350 268 342 252Z" />
+      <path class="tree-leaf" d="M242 222C220 228 216 256 234 266C248 254 252 236 242 222Z" />
+      <path class="tree-leaf-soft" d="M174 148C152 142 136 162 144 182C162 180 174 166 174 148Z" />
+      <path class="tree-leaf" d="M112 126C90 120 74 140 82 160C100 158 112 144 112 126Z" />
+      <path class="tree-leaf-soft" d="M158 228C138 240 138 268 156 276C172 262 174 242 158 228Z" />
+      <path class="tree-leaf" d="M246 322C224 334 226 362 246 368C260 350 258 334 246 322Z" />
+      <path class="tree-leaf-soft" d="M296 346C318 332 344 340 344 362C322 370 304 362 296 346Z" />
+      <path class="tree-leaf" d="M366 362C386 344 414 350 416 372C394 380 376 374 366 362Z" />
+      <path class="tree-leaf-soft" d="M428 368C450 350 478 356 480 378C458 386 438 380 428 368Z" />
+      <path class="tree-leaf" d="M440 304C462 288 490 296 490 318C468 324 448 318 440 304Z" />
+      <path class="tree-leaf-soft" d="M394 308C414 292 440 300 442 322C420 328 402 322 394 308Z" />
+
+      <g class="flower-cluster fc-1" transform="translate(382 114) scale(1.16)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-2" transform="translate(316 184) scale(1.1)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-3" transform="translate(254 224) scale(1.24)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-1" transform="translate(184 168) scale(1.1)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-4" transform="translate(96 132) scale(0.9)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-2" transform="translate(124 252) scale(0.98)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-5" transform="translate(344 302) scale(1.22)"><circle cx="0" cy="-12" r="9" class="petal" /><circle cx="11" cy="-3" r="9" class="petal" /><circle cx="7" cy="10" r="9" class="petal" /><circle cx="-7" cy="10" r="9" class="petal" /><circle cx="-11" cy="-3" r="9" class="petal" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-4" transform="translate(242 350) scale(1.06)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+      <g class="flower-cluster fc-3" transform="translate(432 358) scale(1.2)"><circle cx="0" cy="-12" r="9" class="petal-light" /><circle cx="11" cy="-3" r="9" class="petal-light" /><circle cx="7" cy="10" r="9" class="petal-light" /><circle cx="-7" cy="10" r="9" class="petal-light" /><circle cx="-11" cy="-3" r="9" class="petal-light" /><circle cx="0" cy="0" r="4" class="stamen" /></g>
+
+      <path class="falling-sprig fs-1 petal" d="M168 308C180 316 180 332 168 340C156 332 156 316 168 308Z" />
+      <path class="falling-sprig fs-3 petal-light" d="M294 402C306 410 306 426 294 434C282 426 282 410 294 402Z" />
+    </svg>
+
+    <div class="intro-glass-bezel">
+      <div class="intro-glass-core">
+        <span class="intro-kicker">91/43 PATEL MARG · MANSAROVAR, JAIPUR</span>
+
+        <div class="intro-logo-stage">
+          <div class="intro-logo-halo" aria-hidden="true"></div>
+          <img src="assets/arabicana-logo.png" alt="Arabicana Cafe Official Logo" class="intro-official-logo" />
+        </div>
+
+        <p class="intro-subbrand">ESPRESSO BAR · COURTYARD KITCHEN</p>
+
+        <p class="intro-caption">
+          Welcome to your table. Relax to warm acoustic notes and browse our curated house favourites.
+        </p>
+
+        <div class="intro-actions">
+          <button type="button" id="enter-cafe-btn" class="btn-island btn-primary-espresso">
+            <span class="btn-label">Enter Arabicana</span>
+            <span class="btn-orb-icon" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CLEAN FLOATING ISLAND PILL NAVBAR (MAX 4 LINKS — MILLER'S LAW)
+       ===================================================================== -->
+  <header class="island-nav-shell">
+    <nav class="island-nav" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <span class="nav-logo-badge" aria-hidden="true">
+          <img src="assets/arabicana-logo.png" alt="" />
+        </span>
+        <span class="nav-brand-copy">
+          <strong>Arabicana</strong>
+          <small>Mansarovar, Jaipur</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#menu">Curated Menu</a>
+        <a href="#space">The Space</a>
+        <a href="#visit">Visit</a>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="sound-toggle" class="nav-pill-btn" aria-pressed="false"
+          title="Toggle soothing cafe ambience">
+          <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sound-toggle-label">Sound Off</span>
+        </button>
+
+        <button type="button" id="replay-intro" class="nav-icon-btn" aria-label="Replay Arabicana opening intro"
+          title="Replay opening intro">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button type="button" id="open-tray-btn" class="nav-tray-btn" aria-label="Open table order shortlist">
+          <span>Tray</span>
+          <span class="tray-count-badge" id="nav-tray-count">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- ===================================================================
+         EDITORIAL SPLIT HERO (HICK'S LAW: ONE CLEAR PRIMARY ACTION)
+         =================================================================== -->
+    <section class="hero-section">
+      <div class="hero-editorial">
+        <div class="eyebrow-pill eyebrow-sage">
+          <span class="dot-sage" aria-hidden="true"></span>
+          <span>Patel Marg · Open Now Till 11 PM</span>
+        </div>
+
+        <h1 class="hero-title">
+          Warm Light,<br />
+          <em>Slow Brews</em> &amp;<br />
+          Crafted Plates.
+        </h1>
+
+        <p class="hero-lead">
+          An airy neighborhood cafe in Mansarovar where hand-poured coffees, kullad chai, stone-baked flatbreads, and
+          Oriental bowls come together without rush.
+        </p>
+
+        <!-- Miller's Law: 3 clean scannable vitals -->
+        <div class="hero-metrics-glass">
+          <div class="metric-cell">
+            <span class="metric-label">Hours</span>
+            <strong class="metric-val">10 AM – 11 PM</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-cell">
+            <span class="metric-label">Avg. for Two</span>
+            <strong class="metric-val">₹500</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-cell">
+            <span class="metric-label">Atmosphere</span>
+            <strong class="metric-val">Indoor &amp; Courtyard</strong>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#menu" class="btn-island btn-primary-espresso">
+            <span class="btn-label">Explore Signature Menu</span>
+            <span class="btn-orb-icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual-stage">
+        <div class="bezel-outer hero-bezel">
+          <div class="bezel-inner hero-photo-frame">
+            <!-- Soft Corner Blossom Branch Accent -->
+            <svg class="hero-blossom-corner" viewBox="0 0 180 120" aria-hidden="true">
+              <path class="branch-twig" d="M-8 14C42 22 92 42 138 78" />
+              <g transform="translate(68 33) scale(0.75)">
+                <circle cx="0" cy="-11" r="8" class="petal" />
+                <circle cx="10" cy="-3" r="8" class="petal" />
+                <circle cx="6" cy="9" r="8" class="petal" />
+                <circle cx="-6" cy="9" r="8" class="petal" />
+                <circle cx="-10" cy="-3" r="8" class="petal" />
+                <circle cx="0" cy="0" r="3.5" class="stamen" />
+              </g>
+              <g transform="translate(128 70) scale(0.62)">
+                <circle cx="0" cy="-11" r="8" class="petal-light" />
+                <circle cx="10" cy="-3" r="8" class="petal-light" />
+                <circle cx="6" cy="9" r="8" class="petal-light" />
+                <circle cx="-6" cy="9" r="8" class="petal-light" />
+                <circle cx="-10" cy="-3" r="8" class="petal-light" />
+                <circle cx="0" cy="0" r="3.5" class="stamen" />
+              </g>
+            </svg>
+
+            <div class="hero-slides" id="hero-slides">
+              <img src="assets/arabicana-dining-hall.jpg"
+                alt="Sunlit Arabicana Cafe dining gallery and signature wall at Patel Marg"
+                class="hero-main-img is-active" data-slide-title="Sunlit Dining Hall · Patel Marg"
+                data-slide-sub="Popcorn Cappuccino · Baked Veg. Lasagne" />
+              <img src="assets/arabicana-exterior.jpg"
+                alt="Arabicana Cafe signature greenery archway entrance in Mansarovar"
+                class="hero-main-img slide-portrait" data-slide-title="The Floral Archway · Courtyard Entry"
+                data-slide-sub="Masala Kullad Chai · Arabic Mezze Platter" />
+              <img src="assets/arabicana-coffee-bar.jpg" alt="Arabicana Cafe specialty espresso brew bar counter"
+                class="hero-main-img" data-slide-title="The Espresso Bar · Live Manual Brews"
+                data-slide-sub="In-House Addiction · Classic Pour Over" />
+            </div>
+
+            <div class="hero-photo-vignette" aria-hidden="true"></div>
+
+            <div class="hero-glass-overlay-card">
+              <div class="hero-overlay-copy">
+                <span class="pill-micro pill-terracotta" id="hero-slide-title">Sunlit Dining Hall · Patel Marg</span>
+                <p id="hero-slide-sub">Popcorn Cappuccino · Baked Veg. Lasagne</p>
+                <div class="hero-scene-pills" role="group" aria-label="Switch cafe front view">
+                  <button type="button" class="scene-dot is-active" data-slide-idx="0">Dining Hall</button>
+                  <button type="button" class="scene-dot" data-slide-idx="1">Archway</button>
+                  <button type="button" class="scene-dot" data-slide-idx="2">Brew Bar</button>
+                </div>
+              </div>
+              <img src="assets/arabicana-mocktail.jpg" alt="Chilled crimson cooler in gold-rimmed glass at Arabicana"
+                class="overlay-thumb" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CURATED DEMO MENU (MILLER'S LAW: 5 TABS + SINGLE CLEAN REGION VIEW)
+         =================================================================== -->
+    <section id="menu" class="section-block menu-section" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-pill">Curated Demo Selection</span>
+          <h2 class="section-title">House Menu</h2>
+        </div>
+        <p class="section-subtitle">
+          Organized by mood so your table can decide effortlessly—pick a chapter below or tap a dish to customize.
+        </p>
+      </div>
+
+      <!-- Segmented Glass Tabs + Compact Search (Doherty Threshold instant switching) -->
+      <div class="bezel-outer menu-controls-bezel">
+        <div class="bezel-inner menu-controls-core">
+          <div class="category-tabs-wrap" id="category-tabs" role="tablist" aria-label="Curated Menu Chapters"></div>
+
+          <div class="search-field-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="menu-search" placeholder="Quick find (e.g., cappuccino, steak, pide, brownie)..."
+              autocomplete="off" />
+            <button type="button" id="clear-search" class="clear-search-btn" hidden aria-label="Clear search">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-status-row">
+        <span id="menu-result-summary">Showing Coffee &amp; Chai</span>
+        <span>All prices in INR · Freshly prepared to order</span>
+      </div>
+
+      <div id="menu-catalog" class="menu-catalog"></div>
+    </section>
+
+    <!-- ===================================================================
+         THE SPACE — CLEAN 4-FRAME BENTO (GESTALT PROXIMITY & SIMPLICITY)
+         =================================================================== -->
+    <section id="space" class="section-block" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-pill">Visual Preview</span>
+          <h2 class="section-title">The Arabicana Table</h2>
+        </div>
+        <p class="section-subtitle">
+          Real glimpses from our Mansarovar dining room, kitchen pass, and brew bar.
+        </p>
+      </div>
+
+      <div class="bento-gallery">
+        <article class="bento-card bento-wide">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-dining-hall.jpg" alt="Inside Arabicana Cafe indoor dining room"
+                loading="lazy" />
+              <div class="bento-caption">
+                <span>Sunlit Dining Room</span>
+                <p>Warm timber tables at 91/43 Patel Marg</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-steak-rice.jpg" alt="Peri Peri Cottage Cheese Steak with herbed rice"
+                loading="lazy" />
+              <div class="bento-caption">
+                <span>Kitchen Plates</span>
+                <p>Peri Peri Cottage Cheese Steak</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-mocktail.jpg" alt="Ms. Spicy artisanal house cooler in gold-rimmed glass"
+                loading="lazy" />
+              <div class="bento-caption">
+                <span>House Coolers</span>
+                <p>Ms. Spicy &amp; botanical mocktails</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-dimsum-closeup.jpg" alt="Bamboo steamed chef special dimsums" loading="lazy" />
+              <div class="bento-caption">
+                <span>Oriental Wok</span>
+                <p>Hand-pleated bamboo dimsums</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-pizza.jpg" alt="Giardino wood-fired pizza and Turkish Pide" loading="lazy" />
+              <div class="bento-caption">
+                <span>Giardino Flat Breads</span>
+                <p>Stone-baked crusts &amp; Pide</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide">
+          <div class="bezel-outer bento-bezel">
+            <div class="bezel-inner bento-inner">
+              <img src="assets/arabicana-neon-lounge.jpg" alt="Glowing coffee wall sign inside Arabicana Cafe"
+                loading="lazy" />
+              <div class="bento-caption">
+                <span>Evening Espresso Lounge</span>
+                <p>Unwind with pour overs till 11 PM</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISIT & CONCIERGE CARD
+         =================================================================== -->
+    <section id="visit" class="section-block" data-reveal>
+      <div class="bezel-outer visit-bezel">
+        <div class="bezel-inner visit-grid">
+          <div class="visit-info">
+            <span class="eyebrow-pill">Mansarovar, Jaipur</span>
+            <h2 class="section-title">Drop By For a Cup</h2>
+            <p class="visit-desc">
+              91/43, Patel Marg, Mansarovar · Open daily 10:00 AM to 11:00 PM · Table inquiries on <a
+                href="tel:+919784733160">+91 97847 33160</a> · <a href="https://www.instagram.com/arabicanaindia/"
+                target="_blank" rel="noreferrer">@arabicanaindia</a>.
+            </p>
+          </div>
+
+          <div class="visit-cta-col">
+            <a href="https://maps.google.com/?q=Arabicana+Cafe+91/43+Patel+Marg+Mansarovar+Jaipur" target="_blank"
+              rel="noreferrer" class="btn-island btn-primary-espresso">
+              <span class="btn-label">Directions on Maps</span>
+              <span class="btn-orb-icon" aria-hidden="true">↗</span>
+            </a>
+            <a href="tel:+919784733160" class="btn-ghost-glass">
+              Call +91 97847 33160
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p><strong>Arabicana Cafe</strong> · Clean Light Glassmorphism Demo Menu</p>
+        <p>Designed around Hick’s, Miller’s &amp; Gestalt menu clarity principles.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       DISH DETAIL MODAL
+       ===================================================================== -->
+  <div id="dish-modal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true"
+    aria-labelledby="modal-dish-name">
+    <div class="bezel-outer modal-bezel">
+      <div class="bezel-inner modal-core">
+        <button type="button" id="close-dish-modal" class="modal-close-btn" aria-label="Close dish details">✕</button>
+        <div id="modal-media-wrap" class="modal-media-wrap" hidden>
+          <img id="modal-dish-img" src="" alt="" />
+        </div>
+        <div class="modal-content">
+          <span class="eyebrow-pill" id="modal-dish-category">Category</span>
+          <h3 id="modal-dish-name" class="modal-title">Dish Name</h3>
+          <p id="modal-dish-price" class="modal-price">₹0</p>
+          <p id="modal-dish-desc" class="modal-desc"></p>
+          <div id="modal-dish-variants" class="modal-variants" hidden></div>
+          <button type="button" id="modal-add-tray" class="btn-island btn-primary-espresso">
+            <span class="btn-label">Add to Table Tray</span>
+            <span class="btn-orb-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING TRAY DOCK & DRAWER
+       ===================================================================== -->
+  <div id="floating-tray-dock" class="floating-tray-dock" hidden>
+    <div class="dock-glass">
+      <div class="dock-summary">
+        <strong id="dock-count-text">1 item shortlisted</strong>
+        <span id="dock-total-text">Est. ₹0</span>
+      </div>
+      <button type="button" id="dock-open-drawer" class="btn-island btn-primary-espresso btn-compact">
+        <span class="btn-label">View Tray</span>
+        <span class="btn-orb-icon" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+
+  <aside id="tray-drawer" class="glass-modal-backdrop tray-drawer-backdrop" hidden role="dialog" aria-modal="true"
+    aria-label="Your Table Tray">
+    <div class="bezel-outer tray-bezel">
+      <div class="bezel-inner tray-core">
+        <div class="tray-header">
+          <div>
+            <span class="eyebrow-pill">Table Shortlist</span>
+            <h3>Your Table Tray</h3>
+          </div>
+          <button type="button" id="close-tray-drawer" class="modal-close-btn" aria-label="Close table tray">✕</button>
+        </div>
+
+        <div id="tray-items-list" class="tray-items-list"></div>
+
+        <div class="tray-footer">
+          <div class="tray-subtotal-row">
+            <span>Estimated Total</span>
+            <strong id="tray-total-amount">₹0</strong>
+          </div>
+          <p class="tray-disclaimer">Show your server at the table or share directly on WhatsApp.</p>
+          <div class="tray-action-row">
+            <button type="button" id="clear-tray-btn" class="btn-ghost-glass">Clear</button>
+            <a id="whatsapp-order-link" href="https://wa.me/919784733160" target="_blank" rel="noreferrer"
+              class="btn-island btn-primary-espresso">
+              <span class="btn-label">Send on WhatsApp</span>
+              <span class="btn-orb-icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
