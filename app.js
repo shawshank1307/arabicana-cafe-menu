@@ -561,17 +561,28 @@ function initBlossomPetals() {
   const isMobile = width <= 760;
   const petals = Array.from({ length: isMobile ? 14 : 36 }, () => createPetal(true));
   let lastTime = performance.now();
+  let wasDrawing = true;
 
   function tick(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
+    const introOpen = !el.introCurtain.classList.contains("is-dismissed");
+    const mobileView = width <= 760;
+    const activeCount = introOpen ? petals.length : (mobileView ? 0 : 16);
+
+    if (activeCount === 0) {
+      if (wasDrawing) {
+        ctx.clearRect(0, 0, width, height);
+        wasDrawing = false;
+      }
+      window.setTimeout(() => window.requestAnimationFrame(tick), 450);
+      return;
+    }
+
+    wasDrawing = true;
     if (!document.hidden) {
       ctx.clearRect(0, 0, width, height);
-      const introOpen = !el.introCurtain.classList.contains("is-dismissed");
-      const mobileView = width <= 760;
-      const activeCount = introOpen ? petals.length : (mobileView ? 6 : 16);
-
       for (let i = 0; i < activeCount; i++) {
         const p = petals[i];
         p.swayPhase += 1.3 * dt;
