@@ -455,9 +455,10 @@ const ambienceAudio = new CafeAmbienceAudio();
 // =========================================================================
 function initSmoothScrollAndReveals() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isSmallMobile = window.innerWidth <= 760;
   const revealTargets = document.querySelectorAll("[data-reveal]");
 
-  if (reducedMotion || !("IntersectionObserver" in window)) {
+  if (reducedMotion || isSmallMobile || !("IntersectionObserver" in window)) {
     revealTargets.forEach((node) => node.classList.add("is-visible"));
   } else {
     const observer = new IntersectionObserver(
@@ -474,7 +475,6 @@ function initSmoothScrollAndReveals() {
     revealTargets.forEach((node) => observer.observe(node));
   }
 
-  // Smooth eased anchor scrolling for internal navigation
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const targetId = anchor.getAttribute("href");
@@ -483,55 +483,48 @@ function initSmoothScrollAndReveals() {
       if (!dest) return;
       event.preventDefault();
       dest.classList.add("is-visible");
-
-      if (reducedMotion) {
-        dest.scrollIntoView();
-        return;
-      }
-
-      const startY = window.scrollY;
-      const offsetTop = dest.getBoundingClientRect().top + startY - 84;
-      const delta = offsetTop - startY;
-      const duration = Math.min(900, Math.max(480, Math.abs(delta) * 0.65));
-      let startTime = null;
-
-      function easeOutQuint(t) {
-        return 1 - Math.pow(1 - t, 4);
-      }
-
-      function step(timestamp) {
-        if (startTime === null) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        window.scrollTo(0, startY + delta * easeOutQuint(progress));
-        if (progress < 1) window.requestAnimationFrame(step);
-      }
-
-      window.requestAnimationFrame(step);
+      dest.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     });
   });
 }
 
 // =========================================================================
-// FALLING PINK BLOSSOM PETALS & ENHANCED HERO SCENE GALLERY
+// FALLING PINK BLOSSOM PETALS (OFFSCREEN SPRITE CACHE FOR 60 FPS MOBILE)
 // =========================================================================
 function initBlossomPetals() {
   const canvas = document.getElementById("blossom-canvas");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
 
   let width = 0;
   let height = 0;
   const colors = [
-    "rgba(244, 174, 192, 0.78)",
-    "rgba(251, 212, 222, 0.86)",
-    "rgba(232, 138, 162, 0.68)",
-    "rgba(248, 192, 206, 0.82)"
+    "rgba(244, 174, 192, 0.8)",
+    "rgba(251, 212, 222, 0.88)",
+    "rgba(232, 138, 162, 0.72)",
+    "rgba(248, 192, 206, 0.84)"
   ];
 
+  // Pre-render 4 crisp offscreen petal sprites once (zero per-frame Bezier overhead)
+  const sprites = colors.map((col) => {
+    const off = document.createElement("canvas");
+    off.width = 24;
+    off.height = 24;
+    const octx = off.getContext("2d");
+    octx.translate(12, 12);
+    octx.fillStyle = col;
+    octx.beginPath();
+    octx.moveTo(0, -9);
+    octx.bezierCurveTo(8, -4, 7, 6, 0, 9);
+    octx.bezierCurveTo(-7, 6, -8, -4, 0, -9);
+    octx.fill();
+    return off;
+  });
+
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mobile = window.innerWidth <= 760;
+    const dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = width * dpr;
@@ -541,7 +534,7 @@ function initBlossomPetals() {
 
   function createPetal(initial = false) {
     const isIntro = el.introCurtain && !el.introCurtain.classList.contains("is-dismissed");
-    const spawnNearCanopy = !initial && isIntro && Math.random() < 0.55;
+    const spawnNearCanopy = !initial && isIntro && width > 760 && Math.random() < 0.5;
     return {
       x: spawnNearCanopy
         ? Math.random() * Math.min(width || 1200, 460)
@@ -550,54 +543,52 @@ function initBlossomPetals() {
         ? Math.random() * (height || 800)
         : spawnNearCanopy
           ? 24 + Math.random() * 140
-          : -18 - Math.random() * 40,
-      size: 4.5 + Math.random() * 5.2,
-      speedY: 0.48 + Math.random() * 0.65,
-      speedX: spawnNearCanopy ? 0.15 + Math.random() * 0.42 : -0.22 + Math.random() * 0.46,
-      swayAmp: 0.4 + Math.random() * 0.58,
+          : -18 - Math.random() * 32,
+      scale: 0.58 + Math.random() * 0.56,
+      speedY: 32 + Math.random() * 38,
+      speedX: spawnNearCanopy ? 10 + Math.random() * 24 : -14 + Math.random() * 28,
+      swayAmp: 12 + Math.random() * 18,
       swayPhase: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI * 2,
-      rotSpeed: (-0.016 + Math.random() * 0.032),
-      color: colors[Math.floor(Math.random() * colors.length)]
+      rotSpeed: (-0.9 + Math.random() * 1.8),
+      sprite: sprites[Math.floor(Math.random() * sprites.length)]
     };
   }
 
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", resize, { passive: true });
 
-  const isMobile = width < 680;
-  const petals = Array.from({ length: isMobile ? 26 : 44 }, () => createPetal(true));
+  const isMobile = width <= 760;
+  const petals = Array.from({ length: isMobile ? 14 : 36 }, () => createPetal(true));
+  let lastTime = performance.now();
 
-  function drawPetal(p) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.moveTo(0, -p.size);
-    ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.45, p.size * 0.8, p.size * 0.65, 0, p.size);
-    ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.65, -p.size * 0.9, -p.size * 0.45, 0, -p.size);
-    ctx.fill();
-    ctx.restore();
-  }
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
 
-  function tick() {
-    ctx.clearRect(0, 0, width, height);
-    const introOpen = !el.introCurtain.classList.contains("is-dismissed");
-    const mobileView = width < 680;
-    const activeCount = introOpen ? petals.length : (mobileView ? 10 : 18);
+    if (!document.hidden) {
+      ctx.clearRect(0, 0, width, height);
+      const introOpen = !el.introCurtain.classList.contains("is-dismissed");
+      const mobileView = width <= 760;
+      const activeCount = introOpen ? petals.length : (mobileView ? 6 : 16);
 
-    for (let i = 0; i < activeCount; i++) {
-      const p = petals[i];
-      p.swayPhase += 0.022;
-      p.x += p.speedX + Math.sin(p.swayPhase) * p.swayAmp;
-      p.y += p.speedY;
-      p.rot += p.rotSpeed;
+      for (let i = 0; i < activeCount; i++) {
+        const p = petals[i];
+        p.swayPhase += 1.3 * dt;
+        p.x += (p.speedX + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+        p.y += p.speedY * dt;
+        p.rot += p.rotSpeed * dt;
 
-      if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
-        petals[i] = createPetal(false);
-      } else {
-        drawPetal(p);
+        if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
+          petals[i] = createPetal(false);
+        } else {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          const sz = 24 * p.scale;
+          ctx.drawImage(p.sprite, -sz * 0.5, -sz * 0.5, sz, sz);
+          ctx.restore();
+        }
       }
     }
 

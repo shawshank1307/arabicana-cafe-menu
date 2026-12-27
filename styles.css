@@ -105,8 +105,7 @@ input {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.7;
+  opacity: 0.52;
   transform: translate3d(0, 0, 0);
 }
 
@@ -1810,21 +1809,70 @@ input {
 }
 
 @media (max-width: 760px) {
+  .ambient-canvas,
   .blossom-bough,
   .hero-blossom-corner {
     display: none;
+  }
+
+  /* Eliminate ALL mobile backdrop-filter blur traps & heavy shadow overdraw for locked 60 FPS */
+  .intro-curtain,
+  .island-nav,
+  .hero-glass-overlay-card,
+  .bento-caption,
+  .dock-glass,
+  .glass-modal-backdrop,
+  .bezel-outer,
+  .dish-card,
+  .hero-metrics-glass,
+  .btn-ghost-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .intro-curtain {
+    background: linear-gradient(175deg, rgba(255, 251, 245, 0.97), rgba(246, 238, 199, 0.97));
+  }
+
+  .island-nav,
+  .hero-glass-overlay-card,
+  .bento-caption,
+  .dock-glass {
+    background: rgba(255, 253, 246, 0.95);
+    box-shadow: 0 8px 20px rgba(35, 32, 30, 0.08);
+  }
+
+  .glass-modal-backdrop {
+    background: rgba(35, 32, 30, 0.48);
+  }
+
+  .bezel-outer,
+  .dish-card,
+  .dish-card.is-recommended,
+  .hero-metrics-glass {
+    box-shadow: 0 6px 16px rgba(35, 32, 30, 0.06);
+  }
+
+  /* Pure instant GPU compositing for photos & scroll sections on phone */
+  .hero-main-img {
+    filter: none;
+    transform: none;
+    transition: opacity 420ms ease;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
 @media (max-width: 680px) {
 
-  /* Performance + Mobile Phone Fit */
-  .bezel-outer,
+  /* Mobile Phone Spacing & Ergonomic Fit */
   .dish-card,
   .hero-metrics-glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(255, 253, 246, 0.9);
+    background: rgba(255, 253, 246, 0.94);
   }
 
   .intro-glass-bezel {
